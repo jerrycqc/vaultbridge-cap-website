@@ -1,0 +1,26 @@
+---
+interface Props {
+  variant?: 'dark' | 'light';
+}
+const { variant = 'dark' } = Astro.props;
+const textColor = variant === 'dark' ? '#221a2d' : '#f6f4f9';
+---
+<a href="/" class="logo" aria-label="Vaultbridge Cap">
+  <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="32" cy="32" r="24" stroke="#7fd4e8" stroke-width="4" />
+    <circle cx="32" cy="32" r="12" stroke="#7fd4e8" stroke-width="4" />
+    <line x1="32" y1="8" x2="32" y2="16" stroke="#7fd4e8" stroke-width="4" stroke-linecap="round" />
+  </svg>
+  <span class="logo__text" style={`color:${textColor}`}>Vaultbridge<em>Cap</em></span>
+</a>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; }
+  .logo__text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    white-space: nowrap;
+  }
+  .logo__text em { font-style: normal; font-weight: 500; opacity: 0.6; margin-left: 2px; }
+</style>

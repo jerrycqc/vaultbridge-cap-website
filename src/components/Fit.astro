@@ -1,0 +1,31 @@
+---
+import { fit } from '../data/site';
+---
+<section class="section section--dark" id="fit">
+  <div class="container fit__inner">
+    <div class="fit__intro">
+      <p class="eyebrow">Who We Work With</p>
+      <h2>{fit.heading}</h2>
+      <p class="fit__body">{fit.intro}</p>
+    </div>
+    <ul class="fit__list">
+      {fit.items.map((item) => (
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L19 7" stroke="#7fd4e8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .fit__inner { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start; }
+  .fit__inner h2 { font-size: 30px; margin: 16px 0 18px; }
+  .fit__body { font-size: 15px; color: rgba(246, 244, 249, 0.7); line-height: 1.7; }
+  .fit__list { display: flex; flex-direction: column; gap: 18px; }
+  .fit__list li { display: flex; align-items: flex-start; gap: 14px; font-size: 15.5px; color: var(--white); padding-bottom: 18px; border-bottom: 1px solid rgba(246, 244, 249, 0.12); }
+  .fit__list li:last-child { border-bottom: none; }
+  .fit__list svg { flex-shrink: 0; margin-top: 2px; }
+  @media (max-width: 860px) { .fit__inner { grid-template-columns: 1fr; } }
+</style>

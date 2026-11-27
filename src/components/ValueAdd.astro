@@ -1,0 +1,26 @@
+---
+import { valueAdd } from '../data/site';
+---
+<section class="section" id="approach">
+  <div class="container">
+    <p class="eyebrow">Why Debt, Why Vaultbridge</p>
+    <h2 class="value__heading">Capital that doesn't cost you the company.</h2>
+    <div class="value__grid">
+      {valueAdd.map((item) => (
+        <div class="value__card">
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .value__heading { font-size: 32px; max-width: 680px; margin: 18px 0 48px; }
+  .value__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .value__card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 32px; }
+  .value__card h3 { font-size: 18px; margin-bottom: 12px; }
+  .value__card p { font-size: 14.5px; color: var(--grey); line-height: 1.65; }
+  @media (max-width: 760px) { .value__grid { grid-template-columns: 1fr; } }
+</style>
